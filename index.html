@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiran Patil | Full Stack Developer</title>
+    <title>Kiran Patil | QA Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -197,6 +197,7 @@
 
         .cta-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 1rem;
             animation: fadeInUp 0.8s ease 0.3s both;
         }
@@ -310,7 +311,7 @@
         /* Skills Grid */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
             gap: 2rem;
         }
 
@@ -383,7 +384,7 @@
         /* Projects */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
             gap: 2.5rem;
         }
 
@@ -413,7 +414,7 @@
         }
 
         .project-image::after {
-            content: '</>';
+            content: '\2713';
             font-family: 'Space Grotesk', sans-serif;
             font-size: 3rem;
             color: rgba(0, 240, 255, 0.2);
@@ -572,18 +573,35 @@
             transform: translateY(0);
         }
 
+        /* About, process, credentials */
+        .about-text { max-width: 750px; color: var(--text-muted); font-size: 1.1rem; }
+        .about-meta { margin-top: 1.5rem; }
+        .process { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; list-style: none; margin-bottom: 2rem; }
+        .process li { background: var(--card); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.9rem; }
+        .process li:not(:last-child)::after { content: '\2192'; color: var(--primary); margin-left: 0.75rem; }
+        .credential-link { color: var(--primary); }
+        section[id] { scroll-margin-top: 5rem; }
+
+        @media (max-width: 1100px) {
+            .floating-card { display: none; }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1rem 5%;
+            }
+
             .nav-links {
-                display: none;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
             }
             
             .hero {
-                padding: 0 5%;
-            }
-            
-            .floating-card {
-                display: none;
+                padding: 7rem 5% 3rem;
             }
             
             .stats-grid {
@@ -623,16 +641,18 @@
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#process">How I Test</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#credentials">Credentials</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-tag">🚀 Available for Opportunities</div>
-            <h1>Full Stack <span>Developer</span><br>& Database Expert</h1>
-            <p>Building robust web applications with React, Node.js, and SQL. Computer Engineering student passionate about clean code and scalable database architecture.</p>
+            <div class="hero-tag">🟢 Open to QA and Testing Roles</div>
+            <h1>QA <span>Engineer</span><br><small style="font-size: 0.6em;">Manual + Automation</small></h1>
+            <p>I test web applications manually and with Selenium WebDriver, using Java and SQL. B.Tech Computer Science (2026), based in Pune, India.</p>
             <div class="cta-group">
                 <a href="#projects" class="btn btn-primary">View Projects</a>
                 <a href="#contact" class="btn btn-secondary">Get in Touch</a>
@@ -641,26 +661,30 @@
 
         <div class="floating-card float-1">
             <div class="code-snippet">
-                <span class="keyword">const</span> skills = [<br>
-                &nbsp;&nbsp;<span class="string">'React'</span>,<br>
-                &nbsp;&nbsp;<span class="string">'Node.js'</span>,<br>
-                &nbsp;&nbsp;<span class="string">'SQL'</span><br>
-                ];
+                <span class="keyword">@Test</span><br>
+                <span class="keyword">public void</span> invalidLogin() {<br>
+                &nbsp;&nbsp;login(<span class="string">"user"</span>, <span class="string">"wrong"</span>);<br>
+                &nbsp;&nbsp;assertTrue(errorShown());<br>
+                }
             </div>
         </div>
 
         <div class="floating-card float-2">
             <div style="text-align: center;">
-                <div style="font-size: 2rem; color: var(--primary);">200+</div>
-                <div style="font-size: 0.8rem; color: var(--text-muted);">LeetCode Problems</div>
+                <div style="font-size: 2rem; color: var(--primary);">6</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Months QA Apprenticeship</div>
             </div>
         </div>
+    </section>
 
-        <div class="floating-card float-3">
-            <div style="text-align: center;">
-                <div style="font-size: 2rem; color: var(--secondary);">10+</div>
-                <div style="font-size: 0.8rem; color: var(--text-muted);">Database Tables</div>
-            </div>
+    <section id="about">
+        <div class="section-header fade-in">
+            <span class="section-tag">About</span>
+            <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-text fade-in">
+            <p>I test web applications both manually and with automation. During my 6-month QA apprenticeship at <strong>Test Yantra</strong> (April to September 2026), I designed test cases, ran functional, smoke, sanity and regression testing, reported defects, and automated browser flows with <strong>Selenium WebDriver and Java</strong>.</p>
+            <p class="about-meta">📍 Pune, India &nbsp;·&nbsp; 🎓 B.Tech Computer Science, 2026<br>Open to: QA Engineer, Software Test Engineer, Manual Tester, Automation Tester (Selenium)</p>
         </div>
     </section>
 
@@ -673,77 +697,107 @@
         <div class="skills-grid">
             <div class="skill-card fade-in">
                 <div class="skill-icon">⚡</div>
-                <h3>Frontend Development</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Creating responsive and interactive user interfaces</p>
+                <h3>Automation Testing</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Automating browser flows</p>
                 <ul class="skill-list">
-                    <li>React.js</li>
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                    <li>JavaScript ES6+</li>
-                    <li>Bootstrap</li>
-                    <li>Responsive Design</li>
-                </ul>
-            </div>
-
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🔧</div>
-                <h3>Backend Development</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Building robust server-side applications and APIs</p>
-                <ul class="skill-list">
-                    <li>Node.js</li>
-                    <li>Express.js</li>
-                    <li>RESTful APIs</li>
-                    <li>JWT Auth</li>
-                    <li>OAuth</li>
-                </ul>
-            </div>
-
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🗄️</div>
-                <h3>Database & SQL</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Designing efficient database schemas and complex queries</p>
-                <ul class="skill-list">
-                    <li>MySQL</li>
-                    <li>PostgreSQL</li>
-                    <li>SQL</li>
-                    <li>Database Design</li>
-                    <li>Complex Queries</li>
-                    <li>Joins & Procedures</li>
-                </ul>
-            </div>
-
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🛠️</div>
-                <h3>Tools & Others</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Development workflow and version control</p>
-                <ul class="skill-list">
-                    <li>Git</li>
-                    <li>GitHub</li>
-                    <li>VS Code</li>
-                    <li>Postman</li>
-                    <li>Agile</li>
+                    <li>Selenium WebDriver</li>
+                    <li>TestNG</li>
+                    <li>Maven</li>
                     <li>Java</li>
                 </ul>
             </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">🔍</div>
+                <h3>Manual Testing</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Designing and running tests</p>
+                <ul class="skill-list">
+                    <li>Test Scenarios</li>
+                    <li>Test Case Design</li>
+                    <li>Functional</li>
+                    <li>Regression</li>
+                    <li>Smoke</li>
+                    <li>Sanity</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">🐞</div>
+                <h3>Defect Management</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Reporting and tracking bugs</p>
+                <ul class="skill-list">
+                    <li>Defect Reporting</li>
+                    <li>Defect Tracking</li>
+                    <li>Bug Life Cycle</li>
+                    <li>Severity vs Priority</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">💻</div>
+                <h3>Programming</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Languages and concepts</p>
+                <ul class="skill-list">
+                    <li>Core Java</li>
+                    <li>OOP</li>
+                    <li>JavaScript (basic)</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">🗄️</div>
+                <h3>Database</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Querying and designing data</p>
+                <ul class="skill-list">
+                    <li>SQL</li>
+                    <li>MySQL</li>
+                    <li>PostgreSQL</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">🌐</div>
+                <h3>Web & API</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Foundations of web applications</p>
+                <ul class="skill-list">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>REST API Basics</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">🛠️</div>
+                <h3>Tools</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Development workflow</p>
+                <ul class="skill-list">
+                    <li>Git</li>
+                    <li>GitHub</li>
+                    <li>Eclipse</li>
+                    <li>VS Code</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">🔄</div>
+                <h3>Process</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Lifecycle knowledge</p>
+                <ul class="skill-list">
+                    <li>SDLC</li>
+                    <li>STLC</li>
+                </ul>
+            </div>
         </div>
+    </section>
 
-        <div class="stats-grid fade-in">
-            <div class="stat-item">
-                <span class="stat-number">1000+</span>
-                <div class="stat-label">Daily API Requests Handled</div>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">10+</span>
-                <div class="stat-label">Database Tables Designed</div>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">200+</span>
-                <div class="stat-label">Coding Problems Solved</div>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">SIH'23</span>
-                <div class="stat-label">Smart India Hackathon</div>
-            </div>
+    <section id="process">
+        <div class="section-header fade-in">
+            <span class="section-tag">Approach</span>
+            <h2 class="section-title">How I Test</h2>
+        </div>
+        <div class="fade-in">
+            <ol class="process">
+                <li>Requirement analysis</li>
+                <li>Test scenarios</li>
+                <li>Test cases</li>
+                <li>Execution</li>
+                <li>Defect report</li>
+                <li>Retest</li>
+            </ol>
+            <p class="about-text">I cover <strong>positive, negative and boundary</strong> conditions. My defect reports include <strong>steps to reproduce, expected vs actual result and severity</strong>.</p>
         </div>
     </section>
 
@@ -758,50 +812,65 @@
                 <div class="project-image"></div>
                 <div class="project-content">
                     <div class="project-tags">
-                        <span class="project-tag">React</span>
-                        <span class="project-tag">Node.js</span>
-                        <span class="project-tag">MySQL</span>
-                        <span class="project-tag">JWT</span>
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">Selenium WebDriver</span>
+                        <span class="project-tag">TestNG</span>
+                        <span class="project-tag">Maven</span>
                     </div>
-                    <h3>E-Commerce Web Application</h3>
-                    <p>Full-stack e-commerce platform with user authentication, product catalog, shopping cart, and order management. Features normalized MySQL database with 10+ tables and optimized queries handling 1000+ daily requests.</p>
-                    <div class="project-links">
-                        <a href="#">View Code →</a>
-                        <a href="#">Live Demo →</a>
-                    </div>
+                    <h3>Banking Application Automation Testing</h3>
+                    <p>Automated login tests for valid and invalid credentials. Validated fund transfer inputs with TestNG assertions, checking that valid amounts are accepted and invalid ones rejected. Built repeatable functional test suites with TestNG and Maven.</p>
+                    <!-- Add your repository link:
+                    <div class="project-links"><a href="YOUR_REPO_URL">View Code →</a></div> -->
                 </div>
             </div>
-
             <div class="project-card fade-in">
                 <div class="project-image" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);"></div>
                 <div class="project-content">
                     <div class="project-tags">
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">HTML5</span>
-                        <span class="project-tag">CSS3</span>
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">Spring Boot</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">Spring Security</span>
                     </div>
-                    <h3>Task Management Dashboard</h3>
-                    <p>Responsive task management app with drag-and-drop functionality, real-time updates, and CRUD operations using LocalStorage. Mobile-first design ensuring seamless experience across all devices.</p>
-                    <div class="project-links">
-                        <a href="#">View Code →</a>
-                        <a href="#">Live Demo →</a>
-                    </div>
+                    <h3>BMI Calculator Application</h3>
+                    <p>Built REST APIs with role-based access for users and admins. Stored BMI calculations and health records using JPA and Hibernate.</p>
+                    <!-- Add your repository link:
+                    <div class="project-links"><a href="YOUR_REPO_URL">View Code →</a></div> -->
                 </div>
             </div>
-
             <div class="project-card fade-in">
                 <div class="project-image" style="background: linear-gradient(135deg, #2d3436 0%, #000000 100%);"></div>
                 <div class="project-content">
                     <div class="project-tags">
                         <span class="project-tag">SQL</span>
-                        <span class="project-tag">Database Design</span>
+                        <span class="project-tag">RDBMS</span>
                     </div>
-                    <h3>Database Schema Projects</h3>
-                    <p>Designed and implemented complex database schemas for various applications including inventory management, user authentication systems, and analytics dashboards with stored procedures and optimized joins.</p>
-                    <div class="project-links">
-                        <a href="#">View Schema →</a>
-                    </div>
+                    <h3>Student Management System Database</h3>
+                    <p>Designed relational tables for students, courses, trainers, batches, exams and fees. Enforced data integrity with primary and foreign keys.</p>
+                    <!-- Add your repository link:
+                    <div class="project-links"><a href="YOUR_REPO_URL">View Code →</a></div> -->
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="credentials">
+        <div class="section-header fade-in">
+            <span class="section-tag">Credentials</span>
+            <h2 class="section-title">Certification &amp; Publication</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <div class="skill-icon">📜</div>
+                <h3>AWS Academy Cloud Foundations</h3>
+                <p style="color: var(--text-muted);">AWS, 2025</p>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">📄</div>
+                <h3>Published Research</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;"><em>Sentiment Analysis of YouTube Comments Using TF-IDF and LightGBM with MLflow and Flask Development</em>, IARJSET, May 2026.</p>
+                <a class="credential-link" href="https://doi.org/10.17148/IARJSET.2026.135107" target="_blank" rel="noopener">DOI: 10.17148/IARJSET.2026.135107</a>
             </div>
         </div>
     </section>
@@ -809,16 +878,18 @@
     <section id="contact">
         <div class="contact-section fade-in">
             <span class="section-tag">Contact</span>
-            <h2 class="section-title">Let's Work Together</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Open to internship opportunities and freelance projects. Let's build something amazing!</p>
-            
-            <a href="mailto:kiran.patil@email.com" class="btn btn-primary" style="margin-bottom: 2rem;">Send Email</a>
-            
+            <h2 class="section-title">Let's Connect</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Hiring for a QA or testing role? I'd be glad to talk.</p>
+
+            <a href="mailto:kiranpatil472004@gmail.com" class="btn btn-primary">Send Email</a>
+            <p style="color: var(--text-muted); margin-top: 1rem;">kiranpatil472004@gmail.com</p>
+
+            <!-- Add your profile URLs, then remove these comment markers:
             <div class="contact-links">
-                <a href="#" class="contact-link" title="LinkedIn">in</a>
-                <a href="#" class="contact-link" title="GitHub">gh</a>
-                <a href="#" class="contact-link" title="LeetCode">lc</a>
+                <a href="YOUR_LINKEDIN_URL" class="contact-link" title="LinkedIn">in</a>
+                <a href="YOUR_GITHUB_URL" class="contact-link" title="GitHub">gh</a>
             </div>
+            -->
         </div>
     </section>
 
