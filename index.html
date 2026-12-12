@@ -586,20 +586,29 @@
             .floating-card { display: none; }
         }
 
+        .nav-toggle { display: none; background: none; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 8px; color: var(--primary); font-size: 1.3rem; width: 44px; height: 40px; cursor: pointer; }
+
+        @media (max-width: 900px) {
+            nav { padding: 1rem 5%; }
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                background: var(--dark);
+                border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: 0.9rem 5%; font-size: 1rem; }
+            .nav-links a::after { display: none; }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
-            nav {
-                flex-direction: column;
-                gap: 0.5rem;
-                padding: 1rem 5%;
-            }
-
-            .nav-links {
-                gap: 1rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
             .hero {
                 padding: 7rem 5% 3rem;
             }
@@ -638,6 +647,7 @@
 
     <nav>
         <div class="brand">Kiran Patil</div>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
@@ -898,6 +908,17 @@
     </footer>
 
     <script>
+        // Mobile menu
+        const toggle = document.querySelector('.nav-toggle');
+        const menu = document.querySelector('.nav-links');
+        function setMenu(open) {
+            menu.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open);
+            toggle.textContent = open ? '✕' : '☰';
+        }
+        toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+        menu.addEventListener('click', (e) => { if (e.target.tagName === 'A') setMenu(false); });
+
         // Intersection Observer for fade-in animations
         const observerOptions = {
             threshold: 0.1,
