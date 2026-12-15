@@ -360,16 +360,16 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>1</td>
-                                        <td>Log in with valid customer credentials</td>
-                                        <td>Valid username &amp; password</td>
-                                        <td>User lands on account dashboard</td>
+                                        <td data-label="Step">1</td>
+                                        <td data-label="Action">Log in with valid customer credentials</td>
+                                        <td data-label="Test Data">Valid username &amp; password</td>
+                                        <td data-label="Expected Result">User lands on account dashboard</td>
                                     </tr>
                                     <tr>
-                                        <td>2</td>
-                                        <td>Navigate to Fund Transfer and enter invalid amount</td>
-                                        <td>Amount: <code>0</code> or <code>-100</code></td>
-                                        <td>Transfer rejected; inline validation error displayed</td>
+                                        <td data-label="Step">2</td>
+                                        <td data-label="Action">Navigate to Fund Transfer and enter invalid amount</td>
+                                        <td data-label="Test Data">Amount: <code>0</code> or <code>-100</code></td>
+                                        <td data-label="Expected Result">Transfer rejected; inline validation error displayed</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -403,19 +403,19 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Below Minimum (Invalid)</td>
-                                        <td><code>-1</code>, <code>0</code></td>
-                                        <td>Rejected with validation message</td>
+                                        <td data-label="Partition">Below Minimum (Invalid)</td>
+                                        <td data-label="Input Example"><code>-1</code>, <code>0</code></td>
+                                        <td data-label="Expected Outcome">Rejected with validation message</td>
                                     </tr>
                                     <tr>
-                                        <td>Valid Minimum Boundary</td>
-                                        <td><code>1</code></td>
-                                        <td>Accepted &amp; processed</td>
+                                        <td data-label="Partition">Valid Minimum Boundary</td>
+                                        <td data-label="Input Example"><code>1</code></td>
+                                        <td data-label="Expected Outcome">Accepted &amp; processed</td>
                                     </tr>
                                     <tr>
-                                        <td>Non-Numeric Input</td>
-                                        <td><code>"abc"</code></td>
-                                        <td>Blocked by input &amp; server validation</td>
+                                        <td data-label="Partition">Non-Numeric Input</td>
+                                        <td data-label="Input Example"><code>"abc"</code></td>
+                                        <td data-label="Expected Outcome">Blocked by input &amp; server validation</td>
                                     </tr>
                                 </tbody>
                             </table>
