@@ -1,983 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiran Patil | QA Engineer</title>
+    <title>Kiran Patil | QA Engineer — Manual &amp; Selenium Automation</title>
+    <meta name="description" content="Portfolio of Kiran Patil, QA Engineer specializing in Manual Testing, Selenium WebDriver, Java, TestNG, and SQL. B.Tech Computer Science (2026), Pune, India.">
+    <meta name="author" content="Kiran Patil">
+    <meta property="og:title" content="Kiran Patil | QA Engineer">
+    <meta property="og:description" content="Manual &amp; Selenium Automation QA Engineer. Java, TestNG, Maven, SQL, and REST API testing basics.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#07090f">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #00f0ff;
-            --secondary: #ff00aa;
-            --accent: #7000ff;
-            --dark: #0a0a0f;
-            --darker: #050508;
-            --card: #12121a;
-            --text: #e0e0ff;
-            --text-muted: #8888aa;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--darker);
-            color: var(--text);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        h1, h2, h3, .brand {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: var(--darker);
-        }
-
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 20% 80%, rgba(112, 0, 255, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 40% 40%, rgba(255, 0, 170, 0.08) 0%, transparent 40%);
-            animation: bgMove 20s ease-in-out infinite;
-        }
-
-        @keyframes bgMove {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -30px) rotate(120deg); }
-            66% { transform: translate(-20px, 20px) rotate(240deg); }
-        }
-
-        /* Grid Overlay */
-        .grid-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(10, 10, 15, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
-        }
-
-        .brand {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -1px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 0 10%;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            z-index: 2;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 240, 255, 0.1);
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 0.8s ease 0.1s both;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-            animation: fadeInUp 0.8s ease 0.2s both;
-        }
-
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            animation: fadeInUp 0.8s ease 0.3s both;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: var(--dark);
-            border: none;
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: rgba(0, 240, 255, 0.05);
-        }
-
-        /* Floating Elements */
-        .floating-card {
-            position: absolute;
-            background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .float-1 {
-            top: 20%;
-            right: 10%;
-            animation-delay: 0s;
-        }
-
-        .float-2 {
-            bottom: 20%;
-            right: 20%;
-            animation-delay: 2s;
-        }
-
-        .float-3 {
-            top: 40%;
-            right: 25%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
-        }
-
-        .code-snippet {
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
-            color: var(--primary);
-        }
-
-        .code-snippet .comment { color: var(--text-muted); }
-        .code-snippet .keyword { color: var(--secondary); }
-        .code-snippet .string { color: #00ff88; }
-
-        /* Sections */
-        section {
-            padding: 6rem 10%;
-            position: relative;
-        }
-
-        .section-header {
-            margin-bottom: 4rem;
-        }
-
-        .section-tag {
-            color: var(--primary);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-            gap: 2rem;
-        }
-
-        .skill-card {
-            background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 2rem;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            transform: scaleX(0);
-            transition: transform 0.4s;
-        }
-
-        .skill-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(0, 240, 255, 0.2);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .skill-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(0, 240, 255, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
-        }
-
-        .skill-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-
-        .skill-list {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-list li {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
-            gap: 2.5rem;
-        }
-
-        .project-card {
-            background: var(--card);
-            border-radius: 24px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.4s;
-            position: relative;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-            border-color: rgba(0, 240, 255, 0.2);
-        }
-
-        .project-image {
-            height: 200px;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .project-image::after {
-            content: '\2713';
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3rem;
-            color: rgba(0, 240, 255, 0.2);
-            font-weight: 700;
-        }
-
-        .project-content {
-            padding: 2rem;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .project-tag {
-            font-size: 0.75rem;
-            padding: 0.3rem 0.8rem;
-            background: rgba(0, 240, 255, 0.1);
-            color: var(--primary);
-            border-radius: 20px;
-            border: 1px solid rgba(0, 240, 255, 0.2);
-        }
-
-        .project-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .project-links a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-            transition: color 0.3s;
-        }
-
-        .project-links a:hover {
-            color: var(--primary);
-        }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: block;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-        }
-
-        /* Contact */
-        .contact-section {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .contact-link {
-            width: 60px;
-            height: 60px;
-            background: var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 1.5rem;
-            transition: all 0.3s;
-        }
-
-        .contact-link:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 3rem;
-            color: var(--text-muted);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.9rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* About, process, credentials */
-        .about-text { max-width: 750px; color: var(--text-muted); font-size: 1.1rem; }
-        .about-meta { margin-top: 1.5rem; }
-        .process { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; list-style: none; margin-bottom: 2rem; }
-        .process li { background: var(--card); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.9rem; }
-        .process li:not(:last-child)::after { content: '\2192'; color: var(--primary); margin-left: 0.75rem; }
-        .credential-link { color: var(--primary); }
-        section[id] { scroll-margin-top: 5rem; }
-
-        @media (max-width: 1100px) {
-            .floating-card { display: none; }
-        }
-
-        .nav-toggle { display: none; background: none; border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 8px; color: var(--primary); font-size: 1.3rem; width: 44px; height: 40px; cursor: pointer; }
-
-        @media (max-width: 900px) {
-            nav { padding: 1rem 5%; }
-            .nav-toggle { display: block; }
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                flex-direction: column;
-                gap: 0;
-                background: var(--dark);
-                border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-            }
-            .nav-links.open { display: flex; }
-            .nav-links a { display: block; padding: 0.9rem 5%; font-size: 1rem; }
-            .nav-links a::after { display: none; }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero {
-                padding: 7rem 5% 3rem;
-            }
-            
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            section {
-                padding: 4rem 5%;
-            }
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--darker);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary);
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="bg-animation"></div>
-    <div class="grid-overlay"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <nav>
-        <div class="brand">Kiran Patil</div>
-        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#process">How I Test</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#credentials">Credentials</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-tag">🟢 Open to QA and Testing Roles</div>
-            <h1>QA <span>Engineer</span><br><small style="font-size: 0.6em;">Manual + Automation</small></h1>
-            <p>I test web applications manually and with Selenium WebDriver, using Java and SQL. B.Tech Computer Science (2026), based in Pune, India.</p>
-            <div class="cta-group">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-            </div>
-        </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-        <div class="floating-card float-1">
-            <div class="code-snippet">
-                <span class="keyword">@Test</span><br>
-                <span class="keyword">public void</span> invalidLogin() {<br>
-                &nbsp;&nbsp;login(<span class="string">"user"</span>, <span class="string">"wrong"</span>);<br>
-                &nbsp;&nbsp;assertTrue(errorShown());<br>
-                }
-            </div>
-        </div>
+    <header class="site-header" id="site-header">
+        <nav class="nav-container" aria-label="Primary navigation">
+            <a href="#hero" class="brand" aria-label="Kiran Patil Home">
+                <span class="brand-mark" aria-hidden="true">&lt;KP/&gt;</span>
+                <span class="brand-name">Kiran Patil</span>
+            </a>
 
-        <div class="floating-card float-2">
-            <div style="text-align: center;">
-                <div style="font-size: 2rem; color: var(--primary);">6</div>
-                <div style="font-size: 0.8rem; color: var(--text-muted);">Months QA Apprenticeship</div>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                </button>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-        </div>
-    </section>
 
-    <section id="about">
-        <div class="section-header fade-in">
-            <span class="section-tag">About</span>
-            <h2 class="section-title">About Me</h2>
-        </div>
-        <div class="about-text fade-in">
-            <p>I test web applications both manually and with automation. During my 6-month QA apprenticeship at <strong>Test Yantra</strong> (April to September 2026), I designed test cases, ran functional, smoke, sanity and regression testing, reported defects, and automated browser flows with <strong>Selenium WebDriver and Java</strong>.</p>
-            <p class="about-meta">📍 Pune, India &nbsp;·&nbsp; 🎓 B.Tech Computer Science, 2026<br>Open to: QA Engineer, Software Test Engineer, Manual Tester, Automation Tester (Selenium)</p>
-        </div>
-    </section>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#process">How I Test</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section id="skills">
-        <div class="section-header fade-in">
-            <span class="section-tag">Expertise</span>
-            <h2 class="section-title">Technical Skills</h2>
-        </div>
-
-        <div class="skills-grid">
-            <div class="skill-card fade-in">
-                <div class="skill-icon">⚡</div>
-                <h3>Automation Testing</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Automating browser flows</p>
-                <ul class="skill-list">
-                    <li>Selenium WebDriver</li>
-                    <li>TestNG</li>
-                    <li>Maven</li>
-                    <li>Java</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🔍</div>
-                <h3>Manual Testing</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Designing and running tests</p>
-                <ul class="skill-list">
-                    <li>Test Scenarios</li>
-                    <li>Test Case Design</li>
-                    <li>Functional</li>
-                    <li>Regression</li>
-                    <li>Smoke</li>
-                    <li>Sanity</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🐞</div>
-                <h3>Defect Management</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Reporting and tracking bugs</p>
-                <ul class="skill-list">
-                    <li>Defect Reporting</li>
-                    <li>Defect Tracking</li>
-                    <li>Bug Life Cycle</li>
-                    <li>Severity vs Priority</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">💻</div>
-                <h3>Programming</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Languages and concepts</p>
-                <ul class="skill-list">
-                    <li>Core Java</li>
-                    <li>OOP</li>
-                    <li>JavaScript (basic)</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🗄️</div>
-                <h3>Database</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Querying and designing data</p>
-                <ul class="skill-list">
-                    <li>SQL</li>
-                    <li>MySQL</li>
-                    <li>PostgreSQL</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🌐</div>
-                <h3>Web & API</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Foundations of web applications</p>
-                <ul class="skill-list">
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>REST API Basics</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🛠️</div>
-                <h3>Tools</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Development workflow</p>
-                <ul class="skill-list">
-                    <li>Git</li>
-                    <li>GitHub</li>
-                    <li>Eclipse</li>
-                    <li>VS Code</li>
-                </ul>
-            </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">🔄</div>
-                <h3>Process</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">Lifecycle knowledge</p>
-                <ul class="skill-list">
-                    <li>SDLC</li>
-                    <li>STLC</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="process">
-        <div class="section-header fade-in">
-            <span class="section-tag">Approach</span>
-            <h2 class="section-title">How I Test</h2>
-        </div>
-        <div class="fade-in">
-            <ol class="process">
-                <li>Requirement analysis</li>
-                <li>Test scenarios</li>
-                <li>Test cases</li>
-                <li>Execution</li>
-                <li>Defect report</li>
-                <li>Retest</li>
-            </ol>
-            <p class="about-text">I cover <strong>positive, negative and boundary</strong> conditions. My defect reports include <strong>steps to reproduce, expected vs actual result and severity</strong>.</p>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="section-header fade-in">
-            <span class="section-tag">Portfolio</span>
-            <h2 class="section-title">Featured Projects</h2>
-        </div>
-
-        <div class="projects-grid">
-            <div class="project-card fade-in">
-                <div class="project-image"></div>
-                <div class="project-content">
-                    <div class="project-tags">
-                        <span class="project-tag">Java</span>
-                        <span class="project-tag">Selenium WebDriver</span>
-                        <span class="project-tag">TestNG</span>
-                        <span class="project-tag">Maven</span>
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero section" id="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to QA &amp; Testing Roles · Pune, India</span>
                     </div>
-                    <h3>Banking Application Automation Testing</h3>
-                    <p>Automated login tests for valid and invalid credentials. Validated fund transfer inputs with TestNG assertions, checking that valid amounts are accepted and invalid ones rejected. Built repeatable functional test suites with TestNG and Maven.</p>
-                    <!-- Add your repository link:
-                    <div class="project-links"><a href="YOUR_REPO_URL">View Code →</a></div> -->
+
+                    <h1 class="hero-title">
+                        Quality-driven <span class="gradient-text">QA Engineer</span>
+                        <span class="hero-subtitle">Manual Testing + Selenium Automation</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        B.Tech Computer Science graduate (2026) with a 6-month QA apprenticeship at
+                        <strong>Test Yantra</strong>. I design structured test cases, uncover edge-case defects,
+                        and automate web flows with <strong>Selenium WebDriver</strong>, <strong>Java</strong>,
+                        <strong>TestNG</strong>, and <strong>SQL</strong>.
+                    </p>
+
+                    <div class="cta-group">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore Projects</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+
+                    <div class="hero-highlights" aria-label="Key profile highlights">
+                        <div class="highlight-chip">
+                            <span class="highlight-value">6 Months</span>
+                            <span class="highlight-label">Test Yantra QA Apprenticeship</span>
+                        </div>
+                        <div class="highlight-chip">
+                            <span class="highlight-value">B.Tech CS</span>
+                            <span class="highlight-label">Class of 2026</span>
+                        </div>
+                        <div class="highlight-chip">
+                            <span class="highlight-value">IEEE / IARJSET</span>
+                            <span class="highlight-label">Published Researcher (2026)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive QA Test Suite Runner Card -->
+                <aside class="hero-terminal" aria-label="Interactive QA Automation Preview">
+                    <div class="terminal-header">
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="terminal-title">BankingSuiteTest.java — TestNG</span>
+                        <button type="button" class="run-suite-btn" id="run-suite-btn">
+                            <span aria-hidden="true">▶</span> Run Suite
+                        </button>
+                    </div>
+
+                    <pre class="terminal-code"><code><span class="tok-kw">@Test</span>(<span class="tok-attr">groups</span> = {<span class="tok-str">"smoke"</span>, <span class="tok-str">"regression"</span>})
+<span class="tok-kw">public void</span> <span class="tok-fn">verifyInvalidLoginAndTransferValidation</span>() {
+    loginPage.<span class="tok-fn">login</span>(<span class="tok-str">"user"</span>, <span class="tok-str">"wrong_pass"</span>);
+    Assert.<span class="tok-fn">assertTrue</span>(loginPage.<span class="tok-fn">isErrorDisplayed</span>());
+
+    transferPage.<span class="tok-fn">submitAmount</span>(<span class="tok-str">"-500"</span>);
+    Assert.<span class="tok-fn">assertFalse</span>(transferPage.<span class="tok-fn">isAccepted</span>());
+}</code></pre>
+
+                    <div class="suite-results" id="suite-results" aria-live="polite">
+                        <div class="suite-row" data-test="1">
+                            <span class="suite-badge pass">PASS</span>
+                            <span class="suite-name">validLoginRedirectsToDashboard</span>
+                            <span class="suite-time">420ms</span>
+                        </div>
+                        <div class="suite-row" data-test="2">
+                            <span class="suite-badge pass">PASS</span>
+                            <span class="suite-name">invalidLoginShowsErrorMessage</span>
+                            <span class="suite-time">310ms</span>
+                        </div>
+                        <div class="suite-row" data-test="3">
+                            <span class="suite-badge pass">PASS</span>
+                            <span class="suite-name">fundTransferBoundaryValidation</span>
+                            <span class="suite-time">515ms</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- About & Experience Bento Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">About &amp; Experience</span>
+                    <h2 class="section-title">Grounded in Manual Rigor &amp; Automation Craft</h2>
+                </div>
+
+                <div class="bento-grid">
+                    <article class="bento-card bento-wide reveal">
+                        <div class="card-kicker">Profile Summary</div>
+                        <h3>Testing Applications End-to-End</h3>
+                        <p>
+                            I test web applications both manually and through automated test suites. My focus is
+                            catching functional regressions early, validating database state with SQL, and writing
+                            clear, reproducible defect reports so engineering teams ship with confidence.
+                        </p>
+                        <div class="role-tags" aria-label="Target QA roles">
+                            <span>QA Engineer</span>
+                            <span>Software Test Engineer</span>
+                            <span>Manual Tester</span>
+                            <span>Automation Tester (Selenium)</span>
+                        </div>
+                    </article>
+
+                    <article class="bento-card reveal">
+                        <div class="card-kicker">Apprenticeship · Apr 2026 – Sep 2026</div>
+                        <h3>Test Yantra</h3>
+                        <p class="card-subtitle">QA Apprentice (6 Months)</p>
+                        <ul class="clean-list">
+                            <li>Designed test scenarios &amp; test cases from requirements</li>
+                            <li>Executed functional, smoke, sanity &amp; regression cycles</li>
+                            <li>Logged and tracked defects across the bug life cycle</li>
+                            <li>Automated browser flows using Selenium WebDriver &amp; Java</li>
+                        </ul>
+                    </article>
+
+                    <article class="bento-card reveal">
+                        <div class="card-kicker">Education · 2026</div>
+                        <h3>B.Tech Computer Science</h3>
+                        <p class="card-subtitle">Pune, India</p>
+                        <p>
+                            Strong foundation in Core Java, OOP, relational databases (MySQL &amp; PostgreSQL),
+                            web fundamentals (HTML, CSS, JavaScript), and software lifecycle models (SDLC &amp; STLC).
+                        </p>
+                    </article>
                 </div>
             </div>
-            <div class="project-card fade-in">
-                <div class="project-image" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);"></div>
-                <div class="project-content">
-                    <div class="project-tags">
-                        <span class="project-tag">Java</span>
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">PostgreSQL</span>
-                        <span class="project-tag">Spring Security</span>
-                    </div>
-                    <h3>BMI Calculator Application</h3>
-                    <p>Built REST APIs with role-based access for users and admins. Stored BMI calculations and health records using JPA and Hibernate.</p>
-                    <!-- Add your repository link:
-                    <div class="project-links"><a href="YOUR_REPO_URL">View Code →</a></div> -->
+        </section>
+
+        <!-- Skills Section with Filter -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Technical Stack</span>
+                    <h2 class="section-title">QA &amp; Engineering Skills</h2>
+                    <p class="section-lead">Filter by discipline to inspect testing, programming, database, and tooling capabilities.</p>
+                </div>
+
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+                    <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-skill-filter="all">All Skills</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="testing">Testing &amp; QA</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="code">Code &amp; Data</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="tools">Web, API &amp; Tools</button>
+                </div>
+
+                <div class="skills-grid" id="skills-grid">
+                    <article class="skill-card reveal" data-skill-cat="testing">
+                        <div class="skill-icon" aria-hidden="true">⚡</div>
+                        <h3>Automation Testing</h3>
+                        <p>Automating repeatable browser verification and assertion suites.</p>
+                        <ul class="skill-list">
+                            <li>Selenium WebDriver</li>
+                            <li>TestNG</li>
+                            <li>Maven</li>
+                            <li>Java</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="testing">
+                        <div class="skill-icon" aria-hidden="true">🔍</div>
+                        <h3>Manual Testing</h3>
+                        <p>Structured test design covering positive, negative, and boundary cases.</p>
+                        <ul class="skill-list">
+                            <li>Test Scenarios</li>
+                            <li>Test Case Design</li>
+                            <li>Functional</li>
+                            <li>Regression</li>
+                            <li>Smoke</li>
+                            <li>Sanity</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="testing">
+                        <div class="skill-icon" aria-hidden="true">🐞</div>
+                        <h3>Defect Management</h3>
+                        <p>Clear reproduction steps, severity assessment, and verification retests.</p>
+                        <ul class="skill-list">
+                            <li>Defect Reporting</li>
+                            <li>Defect Tracking</li>
+                            <li>Bug Life Cycle</li>
+                            <li>Severity vs Priority</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="code">
+                        <div class="skill-icon" aria-hidden="true">💻</div>
+                        <h3>Programming</h3>
+                        <p>Object-oriented test scripting and application fundamentals.</p>
+                        <ul class="skill-list">
+                            <li>Core Java</li>
+                            <li>OOP</li>
+                            <li>JavaScript (Basic)</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="code">
+                        <div class="skill-icon" aria-hidden="true">🗄️</div>
+                        <h3>Database</h3>
+                        <p>Writing queries and verifying relational schema integrity.</p>
+                        <ul class="skill-list">
+                            <li>SQL</li>
+                            <li>MySQL</li>
+                            <li>PostgreSQL</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="tools">
+                        <div class="skill-icon" aria-hidden="true">🌐</div>
+                        <h3>Web &amp; API</h3>
+                        <p>Understanding DOM structure, styling, and HTTP service contracts.</p>
+                        <ul class="skill-list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>REST API Basics</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="tools">
+                        <div class="skill-icon" aria-hidden="true">🛠️</div>
+                        <h3>Tools</h3>
+                        <p>Version control and IDE workflows for test development.</p>
+                        <ul class="skill-list">
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Eclipse</li>
+                            <li>VS Code</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card reveal" data-skill-cat="testing">
+                        <div class="skill-icon" aria-hidden="true">🔄</div>
+                        <h3>Process</h3>
+                        <p>End-to-end delivery and testing lifecycle alignment.</p>
+                        <ul class="skill-list">
+                            <li>SDLC</li>
+                            <li>STLC</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
-            <div class="project-card fade-in">
-                <div class="project-image" style="background: linear-gradient(135deg, #2d3436 0%, #000000 100%);"></div>
-                <div class="project-content">
-                    <div class="project-tags">
-                        <span class="project-tag">SQL</span>
-                        <span class="project-tag">RDBMS</span>
+        </section>
+
+        <!-- How I Test + Interactive QA Artifact Inspector -->
+        <section class="section" id="process">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">QA Methodology</span>
+                    <h2 class="section-title">How I Test</h2>
+                    <p class="section-lead">
+                        Every test cycle covers <strong>positive, negative, and boundary</strong> conditions with
+                        reproducible defect reports detailing <strong>steps, expected vs. actual results, and severity</strong>.
+                    </p>
+                </div>
+
+                <ol class="stlc-pipeline reveal" aria-label="Testing workflow steps">
+                    <li><span class="step-num">01</span><span class="step-name">Requirement Analysis</span></li>
+                    <li><span class="step-num">02</span><span class="step-name">Test Scenarios</span></li>
+                    <li><span class="step-num">03</span><span class="step-name">Test Cases</span></li>
+                    <li><span class="step-num">04</span><span class="step-name">Execution</span></li>
+                    <li><span class="step-num">05</span><span class="step-name">Defect Report</span></li>
+                    <li><span class="step-num">06</span><span class="step-name">Retest</span></li>
+                </ol>
+
+                <!-- Interactive QA Artifact Showcase -->
+                <div class="artifact-panel reveal">
+                    <div class="artifact-tabs" role="tablist" aria-label="Sample QA Artifacts">
+                        <button type="button" class="artifact-tab active" role="tab" aria-selected="true" data-artifact="testcase">
+                            Sample Test Case
+                        </button>
+                        <button type="button" class="artifact-tab" role="tab" aria-selected="false" data-artifact="bugreport">
+                            Sample Defect Report
+                        </button>
+                        <button type="button" class="artifact-tab" role="tab" aria-selected="false" data-artifact="boundary">
+                            Boundary Matrix
+                        </button>
                     </div>
-                    <h3>Student Management System Database</h3>
-                    <p>Designed relational tables for students, courses, trainers, batches, exams and fees. Enforced data integrity with primary and foreign keys.</p>
-                    <!-- Add your repository link:
-                    <div class="project-links"><a href="YOUR_REPO_URL">View Code →</a></div> -->
+
+                    <div class="artifact-body">
+                        <div class="artifact-view active" id="artifact-testcase" role="tabpanel">
+                            <div class="artifact-meta">
+                                <span><strong>ID:</strong> TC_BANK_04</span>
+                                <span><strong>Module:</strong> Fund Transfer</span>
+                                <span><strong>Type:</strong> Negative / Boundary</span>
+                            </div>
+                            <table class="qa-table">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>Action</th>
+                                        <th>Test Data</th>
+                                        <th>Expected Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Log in with valid customer credentials</td>
+                                        <td>Valid username &amp; password</td>
+                                        <td>User lands on account dashboard</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Navigate to Fund Transfer and enter invalid amount</td>
+                                        <td>Amount: <code>0</code> or <code>-100</code></td>
+                                        <td>Transfer rejected; inline validation error displayed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="artifact-view" id="artifact-bugreport" role="tabpanel" hidden>
+                            <div class="artifact-meta">
+                                <span><strong>Bug ID:</strong> BUG_AUTH_12</span>
+                                <span><strong>Severity:</strong> High</span>
+                                <span><strong>Priority:</strong> P1</span>
+                                <span><strong>Status:</strong> Verified Fixed</span>
+                            </div>
+                            <div class="bug-details">
+                                <p><strong>Summary:</strong> Login error alert fails to display clearly when submitting blank or invalid password.</p>
+                                <p><strong>Steps to Reproduce:</strong> 1) Open login screen → 2) Enter valid username and invalid password → 3) Click Sign In.</p>
+                                <p><strong>Expected vs. Actual:</strong> Expected clear error prompt without navigation; actual behavior left user without feedback until page refresh.</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-view" id="artifact-boundary" role="tabpanel" hidden>
+                            <div class="artifact-meta">
+                                <span><strong>Technique:</strong> Equivalence Partitioning &amp; Boundary Value Analysis</span>
+                            </div>
+                            <table class="qa-table">
+                                <thead>
+                                    <tr>
+                                        <th>Partition</th>
+                                        <th>Input Example</th>
+                                        <th>Expected Outcome</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Below Minimum (Invalid)</td>
+                                        <td><code>-1</code>, <code>0</code></td>
+                                        <td>Rejected with validation message</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Valid Minimum Boundary</td>
+                                        <td><code>1</code></td>
+                                        <td>Accepted &amp; processed</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Non-Numeric Input</td>
+                                        <td><code>"abc"</code></td>
+                                        <td>Blocked by input &amp; server validation</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="credentials">
-        <div class="section-header fade-in">
-            <span class="section-tag">Credentials</span>
-            <h2 class="section-title">Certification &amp; Publication</h2>
-        </div>
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Portfolio</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-lead">Hands-on work spanning Selenium test automation, Spring Boot REST APIs, and relational database design.</p>
+                </div>
 
-        <div class="skills-grid">
-            <div class="skill-card fade-in">
-                <div class="skill-icon">📜</div>
-                <h3>AWS Academy Cloud Foundations</h3>
-                <p style="color: var(--text-muted);">AWS, 2025</p>
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by focus area">
+                    <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-project-filter="all">All Projects</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-project-filter="automation">QA Automation</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-project-filter="backend">Backend &amp; API</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" data-project-filter="database">Database</button>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card reveal" data-project-cat="automation">
+                        <div class="project-banner banner-automation">
+                            <span class="banner-label">TestNG · Selenium</span>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="project-tag">Java</span>
+                                <span class="project-tag">Selenium WebDriver</span>
+                                <span class="project-tag">TestNG</span>
+                                <span class="project-tag">Maven</span>
+                            </div>
+                            <h3>Banking Application Automation Testing</h3>
+                            <p>
+                                Automated login flows for valid and invalid credentials and validated fund transfer inputs
+                                using TestNG assertions to verify valid amounts are accepted and invalid ones rejected.
+                                Organized repeatable functional test suites with TestNG and Maven.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="project-detail-btn" data-project="banking">
+                                    View QA Breakdown →
+                                </button>
+                                <!-- Add your repository link when ready:
+                                <a href="YOUR_REPO_URL" class="project-repo-link" target="_blank" rel="noopener">GitHub →</a>
+                                -->
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-project-cat="backend">
+                        <div class="project-banner banner-backend">
+                            <span class="banner-label">REST API · Security</span>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="project-tag">Java</span>
+                                <span class="project-tag">Spring Boot</span>
+                                <span class="project-tag">PostgreSQL</span>
+                                <span class="project-tag">Spring Security</span>
+                            </div>
+                            <h3>BMI Calculator Application</h3>
+                            <p>
+                                Built REST APIs with role-based access control for users and admins. Persisted BMI
+                                calculations and health records in PostgreSQL using JPA and Hibernate.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="project-detail-btn" data-project="bmi">
+                                    View Architecture &amp; Tests →
+                                </button>
+                                <!-- Add your repository link when ready:
+                                <a href="YOUR_REPO_URL" class="project-repo-link" target="_blank" rel="noopener">GitHub →</a>
+                                -->
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-project-cat="database">
+                        <div class="project-banner banner-database">
+                            <span class="banner-label">SQL · Schema Design</span>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="project-tag">SQL</span>
+                                <span class="project-tag">RDBMS</span>
+                            </div>
+                            <h3>Student Management System Database</h3>
+                            <p>
+                                Designed normalized relational tables for students, courses, trainers, batches, exams,
+                                and fees. Enforced referential integrity using primary and foreign key constraints.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="project-detail-btn" data-project="sms">
+                                    View Schema Focus →
+                                </button>
+                                <!-- Add your repository link when ready:
+                                <a href="YOUR_REPO_URL" class="project-repo-link" target="_blank" rel="noopener">GitHub →</a>
+                                -->
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
-            <div class="skill-card fade-in">
-                <div class="skill-icon">📄</div>
-                <h3>Published Research</h3>
-                <p style="color: var(--text-muted); margin-bottom: 1rem;"><em>Sentiment Analysis of YouTube Comments Using TF-IDF and LightGBM with MLflow and Flask Development</em>, IARJSET, May 2026.</p>
-                <a class="credential-link" href="https://doi.org/10.17148/IARJSET.2026.135107" target="_blank" rel="noopener">DOI: 10.17148/IARJSET.2026.135107</a>
+        </section>
+
+        <!-- Credentials Section -->
+        <section class="section" id="credentials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Credentials</span>
+                    <h2 class="section-title">Certification &amp; Publication</h2>
+                </div>
+
+                <div class="credentials-grid">
+                    <article class="credential-card reveal">
+                        <div class="skill-icon" aria-hidden="true">📜</div>
+                        <div>
+                            <div class="card-kicker">Cloud Certification · 2025</div>
+                            <h3>AWS Academy Cloud Foundations</h3>
+                            <p>Issued by AWS Academy (2025)</p>
+                        </div>
+                    </article>
+
+                    <article class="credential-card reveal">
+                        <div class="skill-icon" aria-hidden="true">📄</div>
+                        <div>
+                            <div class="card-kicker">Peer-Reviewed Publication · May 2026</div>
+                            <h3>Published Research Paper</h3>
+                            <p>
+                                <em>Sentiment Analysis of YouTube Comments Using TF-IDF and LightGBM with MLflow and Flask Development</em>,
+                                IARJSET, May 2026.
+                            </p>
+                            <a class="credential-link" href="https://doi.org/10.17148/IARJSET.2026.135107" target="_blank" rel="noopener noreferrer">
+                                DOI: 10.17148/IARJSET.2026.135107 ↗
+                            </a>
+                        </div>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact">
-        <div class="contact-section fade-in">
-            <span class="section-tag">Contact</span>
-            <h2 class="section-title">Let's Connect</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Hiring for a QA or testing role? I'd be glad to talk.</p>
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <span class="section-tag">Contact</span>
+                    <h2 class="section-title">Let's Connect</h2>
+                    <p class="section-lead">
+                        Hiring for a QA Engineer, Manual Tester, or Selenium Automation role? Let's talk about how I can help your team ship reliable software.
+                    </p>
 
-            <a href="mailto:kiranpatil472004@gmail.com" class="btn btn-primary">Send Email</a>
-            <p style="color: var(--text-muted); margin-top: 1rem;">kiranpatil472004@gmail.com</p>
+                    <div class="contact-actions">
+                        <a href="mailto:kiranpatil472004@gmail.com" class="btn btn-primary">Send Email</a>
+                        <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="kiranpatil472004@gmail.com">
+                            Copy Email
+                        </button>
+                    </div>
 
-            <!-- Add your profile URLs, then remove these comment markers:
-            <div class="contact-links">
-                <a href="YOUR_LINKEDIN_URL" class="contact-link" title="LinkedIn">in</a>
-                <a href="YOUR_GITHUB_URL" class="contact-link" title="GitHub">gh</a>
+                    <p class="email-display">kiranpatil472004@gmail.com</p>
+                    <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+                    <!-- Add your profile URLs, then remove these comment markers:
+                    <div class="social-links">
+                        <a href="YOUR_LINKEDIN_URL" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                        <a href="YOUR_GITHUB_URL" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
+                    </div>
+                    -->
+                </div>
             </div>
-            -->
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer>
-        <p>© 2026 Kiran Patil. Built with passion & code.</p>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>© 2026 Kiran Patil · Pune, India</p>
+            <a href="#hero" class="back-to-top">Back to top ↑</a>
+        </div>
     </footer>
 
-    <script>
-        // Mobile menu
-        const toggle = document.querySelector('.nav-toggle');
-        const menu = document.querySelector('.nav-links');
-        function setMenu(open) {
-            menu.classList.toggle('open', open);
-            toggle.setAttribute('aria-expanded', open);
-            toggle.textContent = open ? '✕' : '☰';
-        }
-        toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-        menu.addEventListener('click', (e) => { if (e.target.tagName === 'A') setMenu(false); });
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="project-modal" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">✕</button>
+            <span class="section-tag" id="modal-tag">Project Focus</span>
+            <h3 id="modal-title">Project Title</h3>
+            <p id="modal-summary" class="modal-summary"></p>
+            <div class="modal-section">
+                <h4>Key Highlights</h4>
+                <ul id="modal-bullets" class="clean-list"></ul>
+            </div>
+            <div class="modal-tags" id="modal-tags"></div>
+        </div>
+    </div>
 
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Parallax effect for floating cards
-        document.addEventListener('mousemove', (e) => {
-            const cards = document.querySelectorAll('.floating-card');
-            const x = e.clientX / window.innerWidth;
-            const y = e.clientY / window.innerHeight;
-            
-            cards.forEach((card, index) => {
-                const speed = (index + 1) * 10;
-                const xOffset = (window.innerWidth / 2 - e.clientX) / speed;
-                const yOffset = (window.innerHeight / 2 - e.clientY) / speed;
-                card.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
-            });
-        });
-
-        // Typing effect for hero (optional enhancement)
-        const tag = document.querySelector('.hero-tag');
-        const originalText = tag.textContent;
-        tag.textContent = '';
-        let i = 0;
-        
-        function typeWriter() {
-            if (i < originalText.length) {
-                tag.textContent += originalText.charAt(i);
-                i++;
-                setTimeout(typeWriter, 50);
-            }
-        }
-        
-        setTimeout(typeWriter, 500);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
